@@ -163,6 +163,22 @@ Do not initialize a second client or add manual pageview captures. Local and
 Worker preview hosts do not initialize PostHog.
 
 `src/lib/site-metadata.ts` defines each published page's path and social metadata.
-The sitemap uses those paths. Keep this list aligned with published routes.
-The root layout supplies Person and WebSite structured data from existing
-profile links. Google chooses whether to show sitelinks.
+Keep this list aligned with published routes; the sitemap, structured data and
+llms.txt all read from it.
+
+`src/lib/profile.ts` holds the facts about Tony that search engines and AI tools
+see: roles, current role, past roles, education, skills, projects, talks and
+contact links. Every fact must match the résumé or the site's own pages. Update it
+when a role, talk or project changes.
+
+- `src/lib/structured-data.ts` builds JSON-LD. The root layout renders the full
+  Person and WebSite on every page; each `page.tsx` adds its own nodes through
+  `pageGraph(key)` (ProfilePage, BlogPosting, Event, SoftwareSourceCode,
+  BreadcrumbList). A new article needs its key in `pageGraph`, an entry in the
+  sitemap `sources`, and an entry in `src/lib/llms.ts`.
+- `/sitemap.xml` dates each page from the last git commit to its content, at
+  build time. CI checks out the full history for this.
+- `/llms.txt` and `/llms-full.txt` publish the profile and every article as
+  Markdown for AI assistants.
+- Search Console and Bing verification read `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`
+  and `NEXT_PUBLIC_BING_SITE_VERIFICATION` from the host's environment.
