@@ -1,13 +1,15 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import {
+  Albert_Sans,
   DM_Sans,
   Geist_Mono,
   Manrope,
   Merriweather,
   Noto_Sans,
+  Outfit,
   Oxanium,
-  Source_Code_Pro,
+  Source_Serif_4,
 } from "next/font/google";
 import { AnalyticsProvider } from "@/components/posthog-provider";
 import { SoundPrompt } from "@/components/SoundPrompt";
@@ -57,9 +59,23 @@ const merriweather = Merriweather({
   preload: false,
 });
 
-const sourceCodePro = Source_Code_Pro({
+const albertSans = Albert_Sans({
   subsets: ["latin"],
-  variable: "--type-source-code-pro",
+  variable: "--type-albert-sans",
+  display: "swap",
+  preload: false,
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--type-outfit",
+  display: "swap",
+  preload: false,
+});
+
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--type-source-serif",
   display: "swap",
   preload: false,
 });
@@ -93,7 +109,9 @@ export default function RootLayout({
         dmSans.variable,
         oxanium.variable,
         merriweather.variable,
-        sourceCodePro.variable,
+        albertSans.variable,
+        outfit.variable,
+        sourceSerif.variable,
       )}
       suppressHydrationWarning
     >
