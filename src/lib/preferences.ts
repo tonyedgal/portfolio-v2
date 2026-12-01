@@ -111,12 +111,13 @@ export function setSoundEnabled(enabled: boolean) {
 // one level for every sound on the site, from the scroll ticks to the switch clicks; stored as a
 // fraction and read on demand, since nothing plays before the first gesture
 export const minSoundLevel = 0.05;
+const defaultSoundLevel = 0.5;
 
 let soundLevelCache: number | undefined;
 
 export function readSoundLevel(): number {
   if (soundLevelCache !== undefined) return soundLevelCache;
-  let level = 1;
+  let level = defaultSoundLevel;
   try {
     const saved = Number.parseFloat(localStorage.getItem("portfolio-sound-level") ?? "");
     if (Number.isFinite(saved)) level = Math.min(Math.max(saved, minSoundLevel), 1);
@@ -126,7 +127,7 @@ export function readSoundLevel(): number {
 }
 
 export function useSoundLevel() {
-  return useSyncExternalStore(subscribe, readSoundLevel, () => 1);
+  return useSyncExternalStore(subscribe, readSoundLevel, () => defaultSoundLevel);
 }
 
 export function setSoundLevel(level: number) {
