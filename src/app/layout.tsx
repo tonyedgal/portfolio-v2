@@ -88,7 +88,7 @@ export const metadata: Metadata = {
   title: { default: `${profile.name} · ${profile.roles[0]}`, template: `%s · ${profile.name}` },
   description: profile.description,
   applicationName: profile.name,
-  keywords: [profile.name, ...profile.roles, profile.current.organization, ...allSkills],
+  keywords: [profile.name, ...profile.alternateNames, ...profile.roles, profile.current.organization, ...allSkills],
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
   publisher: profile.name,
@@ -107,7 +107,6 @@ export const metadata: Metadata = {
       ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
       : undefined,
   },
-  alternates: { types: { "text/plain": [{ url: "/llms.txt", title: "llms.txt" }] } },
 };
 
 export const viewport: Viewport = {
@@ -146,6 +145,8 @@ export default function RootLayout({
       >
         <script dangerouslySetInnerHTML={{ __html: preferencesScript }} />
         <JsonLd data={siteGraph()} />
+        {/* React hoists this into the head; the llms.txt links come from each page's metadata */}
+        <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
         <AnalyticsProvider>
           <ThemeProvider>
             <a
