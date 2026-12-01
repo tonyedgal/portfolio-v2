@@ -30,13 +30,13 @@ export default function Intro() {
           <Mail size={16} aria-hidden="true" /> Get in touch <ArrowUpRight size={15} aria-hidden="true" />
         </a>
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm [color:color-mix(in_oklch,var(--muted-foreground)_88%,var(--foreground))]">
-          <a href="https://github.com/tonyedgal" className="inline-flex min-h-11 items-center gap-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+          <a rel="me" href="https://github.com/tonyedgal" className="inline-flex min-h-11 items-center gap-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
             <GitHubIcon className="size-4" /> GitHub
           </a>
-          <a href="https://www.linkedin.com/in/anthony-edgal-8ba13715b/" className="inline-flex min-h-11 items-center gap-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+          <a rel="me" href="https://www.linkedin.com/in/anthony-edgal-8ba13715b/" className="inline-flex min-h-11 items-center gap-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
             <LinkedInIcon className="size-4" /> LinkedIn
           </a>
-          <a href="https://x.com/TonyEdgal" className="inline-flex min-h-11 items-center gap-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+          <a rel="me" href="https://x.com/TonyEdgal" className="inline-flex min-h-11 items-center gap-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
             <TwitterIcon className="size-4" /> Twitter
           </a>
           <a href="/Tony-Resume-Frontend-Engineer.pdf" className="inline-flex min-h-11 items-center gap-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
