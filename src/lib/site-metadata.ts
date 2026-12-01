@@ -105,7 +105,7 @@ export const socialCards = {
 const author = { name: "Tony Edgal", url: siteUrl };
 const xHandle = "@TonyEdgal";
 
-// a page's openGraph and twitter objects replace the layout's whole, so each page repeats the author
+// a page's alternates, openGraph and twitter objects replace the layout's whole, so each page repeats them
 export function createPageMetadata(card: SocialCard): Metadata {
   const isArticle = card.label === "Article";
   const isProfile = card.path === "/" || card.path === "/experience";
@@ -114,7 +114,15 @@ export function createPageMetadata(card: SocialCard): Metadata {
     // an explicit undefined title drops the layout default from the html
     ...(card.label === "Portfolio" ? {} : { title: card.title }),
     description: card.description,
-    alternates: { canonical: card.path },
+    alternates: {
+      canonical: card.path,
+      types: {
+        "text/plain": [
+          { url: "/llms.txt", title: "llms.txt" },
+          { url: "/llms-full.txt", title: "llms-full.txt" },
+        ],
+      },
+    },
     ...(isArticle ? { authors: [author] } : {}),
     openGraph: {
       title: card.title,
