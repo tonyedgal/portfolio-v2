@@ -5,9 +5,11 @@ export const profile = {
   name: "Tony Edgal",
   givenName: "Tony",
   familyName: "Edgal",
+  // Tony is short for Anthony; people search for either
+  alternateNames: ["Anthony Edgal"],
   headline: "Frontend, Design, and Fullstack Engineer",
   description:
-    "Tony Edgal is a Frontend, Design, and Fullstack Engineer building web and desktop applications with TypeScript, React, and Next.js.",
+    "Tony Edgal, also known as Anthony Edgal, is a Frontend, Design, and Fullstack Engineer building web and desktop applications with TypeScript, React, and Next.js.",
   summary: [
     "I design and build interfaces for web and desktop applications.",
     "I have worked on products in AI, security, ecommerce, and EdTech. At RIGR AI, I build privacy-sensitive software that supports offline and air-gapped deployments.",
