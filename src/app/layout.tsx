@@ -18,7 +18,10 @@ import { MotionPreference } from "@/components/MotionPreference";
 import { PortfolioLayout } from "@/components/PortfolioLayout";
 import { preferencesScript } from "@/lib/preferences-script";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "@/components/JsonLd";
+import { profile, allSkills } from "@/lib/profile";
 import { siteUrl } from "@/lib/site-metadata";
+import { siteGraph } from "@/lib/structured-data";
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
@@ -82,11 +85,29 @@ const sourceSerif = Source_Serif_4({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Tony Edgal · Frontend Engineer", template: "%s · Tony Edgal" },
-  authors: [{ name: "Tony Edgal", url: siteUrl }],
-  creator: "Tony Edgal",
-  description:
-    "Tony Edgal is a Frontend, Design, and Fullstack Engineer building web and desktop applications with TypeScript, React, and Next.js.",
+  title: { default: `${profile.name} · ${profile.roles[0]}`, template: `%s · ${profile.name}` },
+  description: profile.description,
+  applicationName: profile.name,
+  keywords: [profile.name, ...profile.roles, profile.current.organization, ...allSkills],
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
+  publisher: profile.name,
+  category: "technology",
+  openGraph: { siteName: profile.name, locale: "en_US", type: "profile", firstName: profile.givenName, lastName: profile.familyName },
+  twitter: { card: "summary_large_image", creator: profile.social.xHandle, site: profile.social.xHandle },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  // set these in the hosting provider once the site is added to Search Console and Bing Webmaster Tools
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
+  alternates: { types: { "text/plain": [{ url: "/llms.txt", title: "llms.txt" }] } },
 };
 
 export const viewport: Viewport = {
@@ -124,34 +145,7 @@ export default function RootLayout({
         )}
       >
         <script dangerouslySetInnerHTML={{ __html: preferencesScript }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@graph": [
-                {
-                  "@type": "Person",
-                  "@id": `${siteUrl}/#person`,
-                  name: "Tony Edgal",
-                  url: siteUrl,
-                  sameAs: [
-                    "https://github.com/tonyedgal",
-                    "https://www.linkedin.com/in/anthony-edgal-8ba13715b/",
-                    "https://x.com/TonyEdgal",
-                  ],
-                },
-                {
-                  "@type": "WebSite",
-                  "@id": `${siteUrl}/#website`,
-                  name: "Tony Edgal",
-                  url: siteUrl,
-                  author: { "@id": `${siteUrl}/#person` },
-                },
-              ],
-            }).replace(/</g, "\\u003c"),
-          }}
-        />
+        <JsonLd data={siteGraph()} />
         <AnalyticsProvider>
           <ThemeProvider>
             <a
