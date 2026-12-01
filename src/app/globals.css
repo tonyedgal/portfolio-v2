@@ -227,10 +227,10 @@
   --shadow-2xl: 0px 1px 0px 0px hsl(0 0% 0% / 0);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
-  --font-sans: var(--type-geist-mono), monospace;
+  --font-sans: var(--type-outfit), ui-sans-serif, sans-serif;
   --font-heading: var(--font-sans);
-  --font-serif: var(--font-sans);
-  --font-mono: var(--font-sans);
+  --font-serif: var(--type-source-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--type-geist-mono), ui-monospace, monospace;
 }
 
 :root.dark:has([data-portfolio-theme="mono"]) {
@@ -432,10 +432,10 @@
   --sidebar-accent-foreground: oklch(0.3772 0.0619 212.664);
   --sidebar-border: oklch(0.8931 0.0205 204.4136);
   --sidebar-ring: oklch(0.5624 0.0947 203.2755);
-  --font-sans: "Courier New", monospace;
+  --font-sans: var(--type-albert-sans), ui-sans-serif, sans-serif;
   --font-heading: var(--font-sans);
   --font-serif: var(--font-sans);
-  --font-mono: var(--font-sans);
+  --font-mono: var(--type-geist-mono), ui-monospace, monospace;
   --radius: 0.125rem;
   --shadow-2xs: 1px 1px 2px 0px hsl(185 70% 30% / 0.07);
   --shadow-xs: 1px 1px 2px 0px hsl(185 70% 30% / 0.07);
@@ -492,10 +492,10 @@
   --sidebar-accent-foreground: oklch(0.852 0.1269 195.0354);
   --sidebar-border: oklch(0.3775 0.0564 216.501);
   --sidebar-ring: oklch(0.852 0.1269 195.0354);
-  --font-sans: var(--type-source-code-pro), monospace;
+  --font-sans: var(--type-albert-sans), ui-sans-serif, sans-serif;
   --font-heading: var(--font-sans);
   --font-serif: var(--font-sans);
-  --font-mono: var(--font-sans);
+  --font-mono: var(--type-geist-mono), ui-monospace, monospace;
   --radius: 0.125rem;
   --shadow-2xs: 1px 1px 2px 0px hsl(180 70% 60% / 0.1);
   --shadow-xs: 1px 1px 2px 0px hsl(180 70% 60% / 0.1);
@@ -799,6 +799,11 @@
 :root[data-motion="reduced"]::view-transition-group(*) {
   animation-duration: 0s !important;
   animation-delay: 0s !important;
+}
+
+/* blog prose reads in the serif; headings and code keep their own roles from typography.css */
+:root:has([data-portfolio-theme="mono"]) #content .typography {
+  font-family: var(--font-serif);
 }
 
 /* an open photo carousel covers the page, and the navbar steps aside so the caption stays clear */
