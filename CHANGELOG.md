@@ -1,5 +1,19 @@
 # portfolio-v2
 
+## 0.5.0
+
+### Minor Changes
+
+- 210b1bf: The home timeline now starts with the first entry and shows up to three photos for each entry that has them. The photos pop in as bounce cards when they scroll into view, line up with the text above them, fan out on hover, and open a carousel on click, with a link to the full page and a Back button. While a photo loads, a light shimmer sweeps across its card, and the photo fades in when it arrives. Every entry title links to its page. The timeline also lists each major release of Spaceman React Theme Animation and the UI-Theme packages. Below the xl breakpoint, dates now line up with their timeline markers.
+- d1e43a9: Add photos and slides for six keynotes with matching Home timeline entries, device-matched project screenshots, RIGR role photos, and a photo lightbox with peek and theater layouts and a thumbnail strip.
+- ad22950: Ask about sound with a small notch at the top of the page instead of a toast. The first click, tap, or key press turns sound on, unless the visitor turned it off before, and the notch shows a Turn off button.
+- ea09aee: Choose how notifications look from the settings bar: the notch at the top of the page, or the earlier floating card. The choice is saved, and switching shows an example in the new style.
+  
+  When sound turns on, the notice now says that the volume and the off switch are in settings. On phones the notch shows "Sound is on" first, then slides to that hint.
+- 4451bb9: Experience now uses Albert Sans. The blog uses Outfit for the sidebar and headings, Source Serif 4 for article text, and Geist Mono for code.
+- d1e2c2e: Search engines and AI tools now get a full picture of Tony Edgal, also known as Anthony Edgal. Every page carries structured data for Tony (roles, current and past employers, education, skills, and social profiles), and each page adds its own: the profile, the talks as events, the articles as blog posts, and the projects with their source code. Pages repeat the author in their share metadata. The sitemap dates each page from git and lists the résumé, robots.txt names the host, and a web manifest is added. `/llms.txt` and `/llms-full.txt` publish the profile, experience, talks, projects, and every article as plain Markdown. The social links in the introduction are marked as `rel="me"`.
+- fea9d94: Set how loud the site is from the settings bar. One slider sets the level for the scroll ticks and every click sound, plays a tick at the new level as it moves, and turns sound on if it was off. Until a visitor moves it, the slider sits at 50%.
+
 ## 0.4.0
 
 ### Minor Changes
