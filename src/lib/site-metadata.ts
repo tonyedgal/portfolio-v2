@@ -102,24 +102,42 @@ export const socialCards = {
   },
 } satisfies Record<string, SocialCard>;
 
+const author = { name: "Tony Edgal", url: siteUrl };
+const xHandle = "@TonyEdgal";
+
+// a page's openGraph and twitter objects replace the layout's whole, so each page repeats the author
 export function createPageMetadata(card: SocialCard): Metadata {
+  const isArticle = card.label === "Article";
+  const isProfile = card.path === "/" || card.path === "/experience";
+
   return {
     // an explicit undefined title drops the layout default from the html
     ...(card.label === "Portfolio" ? {} : { title: card.title }),
     description: card.description,
     alternates: { canonical: card.path },
+    ...(isArticle ? { authors: [author] } : {}),
     openGraph: {
       title: card.title,
       description: card.description,
       url: card.path,
       siteName: "Tony Edgal",
       locale: "en_US",
-      type: card.label === "Article" ? "article" : "website",
+      ...(isArticle
+        ? {
+            type: "article",
+            authors: [siteUrl],
+            ...(card.date ? { publishedTime: new Date(`${card.date} UTC`).toISOString() } : {}),
+          }
+        : isProfile
+          ? { type: "profile", firstName: "Tony", lastName: "Edgal" }
+          : { type: "website" }),
     },
     twitter: {
       card: "summary_large_image",
       title: card.title,
       description: card.description,
+      creator: xHandle,
+      site: xHandle,
     },
   };
 }
