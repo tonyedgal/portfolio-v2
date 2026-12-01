@@ -42,6 +42,7 @@ export function siteGraph() {
         "@type": "Person",
         "@id": personId,
         name: profile.name,
+        alternateName: profile.alternateNames,
         givenName: profile.givenName,
         familyName: profile.familyName,
         url: siteUrl,
