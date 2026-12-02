@@ -1,4 +1,5 @@
 import createMDX from '@next/mdx'
+import codeThemes from './src/lib/code-themes.json' with { type: 'json' }
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -19,7 +20,12 @@ const nextConfig = {
 }
 
 const withMDX = createMDX({
-  // Add markdown plugins here, as desired
+  // Turbopack needs plugins named as strings
+  options: {
+    rehypePlugins: [
+      ['@shikijs/rehype', { themes: codeThemes, defaultColor: false, defaultLanguage: 'text' }],
+    ],
+  },
 })
 
 // Merge MDX config with Next.js config
