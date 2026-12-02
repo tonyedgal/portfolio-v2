@@ -90,7 +90,8 @@ styled directly in MDX.
   `ContentWrapper` and `typography` where the MDX does not provide them.
 - Use standard Markdown for prose and fenced code blocks for examples.
 - Shared MDX element behaviour belongs in `src/mdx-components.tsx`. Code blocks
-  use the shared bordered outer gutter and the inner scrollable `pre`; do not
+  use `MdxPre`: a bordered outer gutter around a shiki `CodeBlock` with line
+  numbers and per-palette colours from `src/lib/code-themes.json`; do not
   restyle individual articles.
 - Use `TimelineArticle` for dated index or experience entries. Its `date` prop is
   rendered against the left timeline on wide screens and above the entry on

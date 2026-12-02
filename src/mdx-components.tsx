@@ -1,13 +1,11 @@
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
 
+import { MdxPre } from "@/components/docs/mdx-pre";
+
 const components: MDXComponents = {
   a: ({ href, ...props }) => <Link href={href ?? "#"} {...props} />,
-  pre: (props) => (
-    <div className="rounded-[calc(var(--radius)+0.5rem)] border border-border bg-background p-2 [&>pre]:!m-0">
-      <pre {...props} />
-    </div>
-  ),
+  pre: MdxPre,
 };
 
 export function useMDXComponents(): MDXComponents {

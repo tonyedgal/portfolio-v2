@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "../styles/typography.css";
@@ -60,6 +61,13 @@
   --tracking-normal: 0.025em;
   --spacing: 0.25rem;
   --pattern-color: var(--border);
+  --code-background: #ffffff;
+  --code-foreground: #24292e;
+  --code-muted: #6e7781;
+  --code-border: #d0d7de;
+  --code-hover: #f6f8fa;
+  --code-selection: rgb(0 0 0 / 12%);
+  --code-scheme: light;
 }
 
 .dark {
@@ -114,6 +122,76 @@
     0px 1px 3px 0px hsl(0 0% 0% / 0.17), 0px 8px 10px -1px hsl(0 0% 0% / 0.17);
   --shadow-2xl: 0px 1px 3px 0px hsl(0 0% 0% / 0.43);
   --pattern-color: oklch(from var(--border) l c h / 60%);
+  --code-background: #1f1f1f;
+  --code-foreground: #b392f0;
+  --code-muted: #a0a0a0;
+  --code-border: #444444;
+  --code-hover: #303030;
+  --code-selection: rgb(255 255 255 / 15%);
+  --code-scheme: dark;
+}
+
+/* code block colours from ui-theme: each route palette borrows one ui-theme code palette */
+:root:has([data-portfolio-theme="mono"]) {
+  --code-background: #ffffff;
+  --code-foreground: #24292e;
+  --code-muted: #6a737d;
+  --code-border: #d1d5da;
+  --code-hover: #f6f8fa;
+  --code-selection: rgb(0 0 0 / 12%);
+  --code-scheme: light;
+}
+
+:root.dark:has([data-portfolio-theme="mono"]) {
+  --code-background: #0d1117;
+  --code-foreground: #e6edf3;
+  --code-muted: #8b949e;
+  --code-border: #30363d;
+  --code-hover: #161b22;
+  --code-selection: rgb(255 255 255 / 15%);
+  --code-scheme: dark;
+}
+
+:root:has([data-portfolio-theme="perpetuity"]) {
+  --code-background: #ffffff;
+  --code-foreground: #8388ad;
+  --code-muted: #8388ad;
+  --code-border: var(--border);
+  --code-hover: var(--muted);
+  --code-selection: rgb(0 0 0 / 12%);
+  --code-scheme: light;
+}
+
+:root.dark:has([data-portfolio-theme="perpetuity"]) {
+  --code-background: #0f1014;
+  --code-foreground: #9898a2;
+  --code-muted: #9898a2;
+  --code-border: var(--border);
+  --code-hover: var(--muted);
+  --code-selection: rgb(255 255 255 / 15%);
+  --code-scheme: dark;
+}
+
+:root:has([data-portfolio-theme="claude"]),
+:root:has([data-portfolio-theme="mocha"]) {
+  --code-background: #fbf1c7;
+  --code-foreground: #3c3836;
+  --code-muted: #7c6f64;
+  --code-border: #d5c4a1;
+  --code-hover: #ebdbb2;
+  --code-selection: rgb(0 0 0 / 12%);
+  --code-scheme: light;
+}
+
+:root.dark:has([data-portfolio-theme="claude"]),
+:root.dark:has([data-portfolio-theme="mocha"]) {
+  --code-background: #282828;
+  --code-foreground: #ebdbb2;
+  --code-muted: #a89984;
+  --code-border: #504945;
+  --code-hover: #3c3836;
+  --code-selection: rgb(255 255 255 / 15%);
+  --code-scheme: dark;
 }
 
 @theme inline {

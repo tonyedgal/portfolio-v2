@@ -152,6 +152,86 @@
   li > :first-child {
     margin-top: 0;
   }
+
+  /* code blocks from the docs own their frame, so the prose pre styles step aside */
+  [data-docs-code] pre {
+    margin: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 1rem 4rem 1rem 1rem;
+  }
+  [data-docs-code] code {
+    font-size: inherit;
+    color: inherit;
+  }
+}
+
+[data-docs-code] .shiki,
+[data-docs-code] .shiki span[style] {
+  color: var(--shiki-light, var(--code-foreground));
+  font-style: var(--shiki-light-font-style, normal);
+}
+
+.dark [data-docs-code] .shiki,
+.dark [data-docs-code] .shiki span[style] {
+  color: var(--shiki-dark, var(--code-foreground));
+  font-style: var(--shiki-dark-font-style, normal);
+}
+
+:root:has([data-portfolio-theme="mono"]) [data-docs-code] .shiki,
+:root:has([data-portfolio-theme="mono"]) [data-docs-code] .shiki span[style] {
+  color: var(--shiki-mono-light, var(--code-foreground));
+  font-style: var(--shiki-mono-light-font-style, normal);
+}
+
+:root.dark:has([data-portfolio-theme="mono"]) [data-docs-code] .shiki,
+:root.dark:has([data-portfolio-theme="mono"]) [data-docs-code] .shiki span[style] {
+  color: var(--shiki-mono-dark, var(--code-foreground));
+  font-style: var(--shiki-mono-dark-font-style, normal);
+}
+
+:root:has([data-portfolio-theme="perpetuity"]) [data-docs-code] .shiki,
+:root:has([data-portfolio-theme="perpetuity"]) [data-docs-code] .shiki span[style] {
+  color: var(--shiki-custom-light, var(--code-foreground));
+  font-style: var(--shiki-custom-light-font-style, normal);
+}
+
+:root.dark:has([data-portfolio-theme="perpetuity"]) [data-docs-code] .shiki,
+:root.dark:has([data-portfolio-theme="perpetuity"]) [data-docs-code] .shiki span[style] {
+  color: var(--shiki-custom-dark, var(--code-foreground));
+  font-style: var(--shiki-custom-dark-font-style, normal);
+}
+
+:root:has([data-portfolio-theme="claude"]) [data-docs-code] .shiki,
+:root:has([data-portfolio-theme="claude"]) [data-docs-code] .shiki span[style] {
+  color: var(--shiki-caffeine-light, var(--code-foreground));
+  font-style: var(--shiki-caffeine-light-font-style, normal);
+}
+
+:root.dark:has([data-portfolio-theme="claude"]) [data-docs-code] .shiki,
+:root.dark:has([data-portfolio-theme="claude"]) [data-docs-code] .shiki span[style] {
+  color: var(--shiki-caffeine-dark, var(--code-foreground));
+  font-style: var(--shiki-caffeine-dark-font-style, normal);
+}
+
+:root:has([data-portfolio-theme="mocha"]) [data-docs-code] .shiki,
+:root:has([data-portfolio-theme="mocha"]) [data-docs-code] .shiki span[style] {
+  color: var(--shiki-caffeine-light, var(--code-foreground));
+  font-style: var(--shiki-caffeine-light-font-style, normal);
+}
+
+:root.dark:has([data-portfolio-theme="mocha"]) [data-docs-code] .shiki,
+:root.dark:has([data-portfolio-theme="mocha"]) [data-docs-code] .shiki span[style] {
+  color: var(--shiki-caffeine-dark, var(--code-foreground));
+  font-style: var(--shiki-caffeine-dark-font-style, normal);
+}
+
+[data-docs-code] .shiki {
+  background-color: var(--code-background);
+}
+
+[data-docs-code] ::selection {
+  background-color: var(--code-selection);
 }
 
 .intro-copy {
